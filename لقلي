@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>متجري الرقمي | الرئيسية</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #0d0f14;
+            color: #ffffff;
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* شريط التنقل */
+        header {
+            background-color: rgba(21, 24, 33, 0.95);
+            padding: 18px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #252a38;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: #6366f1;
+            letter-spacing: 0.5px;
+        }
+
+        nav {
+            display: flex;
+            gap: 25px;
+        }
+
+        nav a {
+            color: #cbd5e1;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover, nav a.active {
+            color: #6366f1;
+        }
+
+        .btn-login {
+            background-color: #1e2230;
+            border: 1px solid #2e3446;
+            padding: 8px 18px;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .btn-login:hover {
+            border-color: #6366f1;
+            color: #6366f1;
+        }
+
+        /* قسم الترحيب الرئيسي (Hero) */
+        .hero {
+            text-align: center;
+            padding: 90px 20px;
+            background: radial-gradient(circle at top, #1b1f30 0%, #0d0f14 70%);
+            border-bottom: 1px solid #1e2230;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background-color: rgba(99, 102, 241, 0.15);
+            color: #818cf8;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+            border: 1px solid rgba(99, 102, 241, 0.3);
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            max-width: 750px;
+            margin: 0 auto 20px;
+            line-height: 1.3;
+        }
+
+        .hero p {
+            color: #94a3b8;
+            max-width: 600px;
+            margin: 0 auto 35px;
+            font-size: 1.1rem;
+        }
+
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background-color: #6366f1;
+            color: #ffffff;
+            padding: 14px 32px;
+            border-radius: 10px;
+            font-weight: bold;
+            font-size: 1.05rem;
+            transition: background 0.3s;
+        }
+
+        .btn-primary:hover {
+            background-color: #4f46e5;
+        }
+
+        .btn-secondary {
+            background-color: #151821;
+            color: #ffffff;
+            padding: 14px 32px;
+            border-radius: 10px;
+            font-weight: bold;
+            font-size: 1.05rem;
+            border: 1px solid #252a38;
+            transition: border-color 0.3s;
+        }
+
+        .btn-secondary:hover {
+            border-color: #6366f1;
+        }
+
+        /* الحاوية العامة */
+        .section {
+            max-width: 1200px;
+            margin: 70px auto;
+            padding: 0 20px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 35px;
+        }
+
+        .section-header h2 {
+            font-size: 1.8rem;
+        }
+
+        .view-all {
+            color: #818cf8;
+            font-weight: bold;
+        }
+
+        /* شبكة المنتجات */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 25px;
+        }
+
+        .product-card {
+            background-color: #151821;
+            border: 1px solid #252a38;
+            border-radius: 14px;
+            overflow: hidden;
+            transition: transform 0.3s, border-color 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            border-color: #6366f1;
+        }
+
+        .product-img {
+            width: 100%;
+            height: 180px;
+            background-color: #1e2230;
+            object-fit: cover;
+        }
+
+        .product-body {
+            padding: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .status-tag {
+            display: inline-block;
+            font-size: 0.8rem;
+            color: #4ade80;
+            margin-bottom: 8px;
+        }
+
+        .product-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .product-desc {
+            color: #94a3b8;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+        }
+
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #252a38;
+            padding-top: 15px;
+        }
+
+        .price {
+            font-size: 1.25rem;
+            font-weight: bold;
+            color: #6366f1;
+        }
+
+        .btn-card {
+            background-color: #1e2230;
+            color: #ffffff;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        .btn-card:hover {
+            background-color: #6366f1;
+        }
+
+        /* قسم المميزات */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .feature-box {
+            background-color: #151821;
+            border: 1px solid #252a38;
+            padding: 25px;
+            border-radius: 12px;
+        }
+
+        .feature-box h3 {
+            margin-bottom: 10px;
+            color: #818cf8;
+        }
+
+        .feature-box p {
+            color: #94a3b8;
+            font-size: 0.95rem;
+        }
+
+        /* التذييل (Footer) */
+        footer {
+            background-color: #151821;
+            border-top: 1px solid #252a38;
+            padding: 50px 6% 25px;
+            margin-top: 80px;
+        }
+
+        .footer-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col h4 {
+            margin-bottom: 15px;
+            color: #ffffff;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 10px;
+            color: #94a3b8;
+            font-size: 0.95rem;
+        }
+
+        .footer-col ul li a:hover {
+            color: #6366f1;
+        }
+
+        .copyright {
+            text-align: center;
+            color: #64748b;
+            font-size: 0.9rem;
+            border-top: 1px solid #252a38;
+            padding-top: 20px;
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                display: none;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- الهيدر -->
+    <header>
+        <div class="logo">متجري الرقمي</div>
+        <nav>
+            <a href="#" class="active">الرئيسية</a>
+            <a href="#products">المنتجات</a>
+            <a href="#features">لماذا نحن؟</a>
+            <a href="#">حالة المنتجات</a>
+            <a href="#">الدعم الفني</a>
+        </nav>
+        <a href="#" class="btn-login">تسجيل الدخول</a>
+    </header>
+
+    <!-- قسم الترحيب -->
+    <section class="hero">
+        <span class="hero-badge">⚡ تسليم فوري وتلقائي 24/7</span>
+        <h1>وجهتك الأولى للاشتراكات والمنتجات الرقمية الموثوقة</h1>
+        <p>نوفر لك أفضل الأدوات، البطاقات الرقمية، والاشتراكات بأفضل الأسعار مع تفعيل فوري ودعم فني متواصل.</p>
+        <div class="hero-buttons">
+            <a href="#products" class="btn-primary">تصفح المنتجات</a>
+            <a href="#" class="btn-secondary">انضم لمجتمعنا (Discord)</a>
+        </div>
+    </section>
+
+    <!-- قسم المنتجات المميزة -->
+    <section class="section" id="products">
+        <div class="section-header">
+            <h2>المنتجات الأكثر مبيعاً</h2>
+            <a href="#" class="view-all">عرض الكل ←</a>
+        </div>
+
+        <div class="products-grid">
+            <!-- بطاقة منتج 1 -->
+            <div class="product-card">
+                <img src="https://placeholder.com" alt="منتج 1" class="product-img">
+                <div class="product-body">
+                    <div>
+                        <span class="status-tag">● متوفر ويعمل</span>
+                        <h3 class="product-title">الباقة الاحترافية الشاملة</h3>
+                        <p class="product-desc">اشتراك متكامل يتضمن جميع المميزات المتقدمة وتحديثات مستمرة.</p>
+                    </div>
+                    <div class="product-footer">
+                        <span class="price">$25.00</span>
+                        <a href="product.html" class="btn-card">التفاصيل</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- بطاقة منتج 2 -->
+            <div class="product-card">
+                <img src="https://placeholder.com" alt="منتج 2" class="product-img">
